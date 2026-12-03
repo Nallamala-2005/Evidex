@@ -1,4 +1,4 @@
-
+import AnswerPanel from "./AnswerPanel";
 import { useState } from "react";
 import {
     Globe,
@@ -12,9 +12,10 @@ export default function SearchPanel() {
     const [mode, setMode] = useState("web");
     const [question, setQuestion] = useState("");
     const [file, setFile] = useState(null);
-
+    const [showResult, setShowResult] = useState(false);
+    const [submittedQuestion, setSubmittedQuestion] = useState("");
     function handleSubmit() {
-        if (mode === "web" && !question.trim()) {
+        if (!question.trim()) {
             alert("Please enter your question.");
             return;
         }
@@ -24,13 +25,10 @@ export default function SearchPanel() {
             return;
         }
 
-        if (mode === "document" && !question.trim()) {
-            alert("Please enter a question about your PDF.");
-            return;
-        }
-
-        alert("Search UI is ready! Backend integration will be added later.");
+        setSubmittedQuestion(question);
+        setShowResult(true);
     }
+
 
     return (
         <div className="mt-12 max-w-3xl mx-auto">
@@ -148,7 +146,9 @@ export default function SearchPanel() {
             <p className="text-center text-xs text-slate-400 mt-4">
                 EVIDEX evaluates evidence to help reduce unsupported answers.
             </p>
-
+            {showResult && (
+                <AnswerPanel question={submittedQuestion} />
+            )}
         </div>
     );
 }
